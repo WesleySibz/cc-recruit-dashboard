@@ -10,7 +10,7 @@ for (const p of strip) if (existsSync(p)) rmSync(p, { recursive: true, force: tr
 for (const f of readdirSync(join(dist, 'api', 'storage'))) {
   if (!['.htaccess', 'index.html'].includes(f)) rmSync(join(dist, 'api', 'storage', f), { recursive: true, force: true })
 }
-const zip = 'recruitment-desk-upload.zip'
+const zip = 'ground-control-upload.zip'
 if (existsSync(zip)) rmSync(zip)
 // Windows' built-in tar writes forward-slash paths, which Hostinger's Linux unzip expects.
 execFileSync('C:/Windows/System32/tar.exe', ['-a', '-c', '-f', zip, '-C', dist, '.'], { stdio: 'inherit' })

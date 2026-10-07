@@ -54,7 +54,7 @@ export function PushSettings() {
             <b>On iPhone, two quick steps first</b>
             <ol className="small" style={{ margin: '6px 0 0', paddingLeft: 20 }}>
               <li>In Safari, tap <b>Share</b> (the square with an arrow), then <b>Add to Home Screen</b>.</li>
-              <li>Open Recruitment Desk from the new icon, come back to this page and tap <b>Turn on notifications</b>.</li>
+              <li>Open Ground Control from the new icon, come back to this page and tap <b>Turn on notifications</b>.</li>
             </ol>
             <p className="small muted" style={{ margin: '6px 0 0' }}>Needs iOS 16.4 or newer (Settings → General → About).</p>
           </div>

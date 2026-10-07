@@ -1,4 +1,4 @@
-# Recruitment Desk — Cash Converters Greenstone · Southgate · Elgin
+# Ground Control — Cash Converters Greenstone · Southgate · Elgin
 
 A private recruitment dashboard for the store owner. It tracks every CV, where it came from,
 the candidate's POPIA consent, the checks that prove the CV is true (ID, right to work,
@@ -78,7 +78,7 @@ Invoices, chats, auto-replies and bounces are left alone.
 
 **Setup (free, about 5 minutes):**
 1. On her Google account, turn on 2-Step Verification.
-2. Go to `myaccount.google.com/apppasswords` and create one called "Recruitment Desk".
+2. Go to `myaccount.google.com/apppasswords` and create one called "Ground Control".
 3. In the dashboard, go to **Settings → CV inbox**, paste her Gmail address and the 16-letter app password, then click Save and **Test connection**.
 4. On Hostinger, go to hPanel → **Advanced → Cron Jobs** and add a custom job that runs every 15 minutes:
    ```
@@ -97,7 +97,7 @@ Optionally, the app can reply to each applicant with "CV received" and the POPIA
 
 ## Install it as an app (laptop and phone)
 Once it's live on her domain with HTTPS:
-- **Laptop (Edge or Chrome):** click the install icon in the address bar, then "Install Recruitment Desk".
+- **Laptop (Edge or Chrome):** click the install icon in the address bar, then "Install Ground Control".
 - **Android (Chrome):** menu, then "Install app" or "Add to Home screen".
 - **iPhone (Safari):** Share, then "Add to Home Screen".
 
@@ -110,7 +110,7 @@ To archive, use the installed app on her laptop (Edge or Chrome):
 1. Click **Choose backup folder** once.
 2. Click **Archive to laptop now**.
 
-Each older CV is saved into `Recruitment Desk archive/<Store>/<Candidate>/`, then read back and checked against its SHA-256 fingerprint. Only verified files are deleted from the server. An index CSV is written alongside them. On other browsers she gets a ZIP download, and files are deleted only after she confirms she has saved it.
+Each older CV is saved into `Ground Control archive/<Store>/<Candidate>/`, then read back and checked against its SHA-256 fingerprint. Only verified files are deleted from the server. An index CSV is written alongside them. On other browsers she gets a ZIP download, and files are deleted only after she confirms she has saved it.
 
 ## Hostinger requirements
 PHP 8.2+ with `pdo_mysql`, `fileinfo`, `mbstring`, `sodium`, `zip` and `openssl`. All are on by default on Hostinger. Outgoing connections to `imap.gmail.com:993` (and `smtp.gmail.com:465` if replies are on) are allowed on Premium.
@@ -222,7 +222,7 @@ npm run dev                                              # /api is proxied to :8
 1. **Subdomain:** In hPanel go to **Domains → Subdomains** and create e.g. `recruit.yourdomain.co.za`. Then go to **Security → SSL** and make sure SSL is active. HTTPS is required: it protects CVs in transit, and the login cookie is marked secure.
 2. **PHP version:** In **Advanced → PHP Configuration**, choose PHP 8.2 or newer.
 3. **Database:** In **Databases → MySQL Databases**, create a database and user and note the name, user and password.
-4. **Build:** Run `npm run package`. This creates `recruitment-desk-upload.zip` and strips out local test files.
+4. **Build:** Run `npm run package`. This creates `ground-control-upload.zip` and strips out local test files.
 5. **Upload:** In **Files → File Manager**, open the subdomain's folder (e.g. `domains/yourdomain.co.za/public_html/recruit`). Upload the zip and choose **Extract**.
 6. **Configure:** Copy `api/config.sample.php` to `api/config.php` and fill in the MySQL details.
    - Recommended: create a folder **outside** public_html (e.g. `/home/u123456789/recruit_files`) and set `storage_dir` to that path. CVs are then never inside the website folder at all.

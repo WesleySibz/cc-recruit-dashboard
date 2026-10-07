@@ -1,7 +1,7 @@
 // Service worker: makes the dashboard installable and opens instantly.
 // It caches only the app itself (HTML, JS, CSS, icons). It never caches /api/,
 // so candidate and employee data is never stored on the device by this worker.
-const CACHE = 'recruit-shell-v2'
+const CACHE = 'ground-control-v3'
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icons/icon-192.png'])).then(() => self.skipWaiting()))
@@ -36,8 +36,8 @@ self.addEventListener('fetch', (e) => {
 // ---- Push notifications (sent encrypted by the dashboard's own server) ----
 self.addEventListener('push', (e) => {
   let d = {}
-  try { d = e.data ? e.data.json() : {} } catch { d = { title: 'Recruitment Desk', body: e.data?.text() || '' } }
-  e.waitUntil(self.registration.showNotification(d.title || 'Recruitment Desk', {
+  try { d = e.data ? e.data.json() : {} } catch { d = { title: 'Ground Control', body: e.data?.text() || '' } }
+  e.waitUntil(self.registration.showNotification(d.title || 'Ground Control', {
     body: d.body || '', icon: './icons/icon-192.png', badge: './icons/icon-192.png', tag: d.tag, data: { link: d.link || '' },
   }))
 })

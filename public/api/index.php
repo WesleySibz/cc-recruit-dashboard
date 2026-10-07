@@ -1,5 +1,5 @@
 <?php
-// Recruitment Desk API — single entry point: index.php?r=<route>
+// Ground Control API — single entry point: index.php?r=<route>
 //
 // Access model: every route is checked against the role's permissions (ROUTE_PERMS below,
 // roles in lib/app.php → ROLE_PERMS). Store-bound roles only ever see their own store(s).
@@ -142,11 +142,11 @@ if ($route === 'reset_request' && $method === 'POST') {
         q('INSERT INTO password_resets (user_id, code_hash, expires_at, attempts, created_at) VALUES (?, ?, ?, 0, ?)',
             [$u['id'], password_hash($code, PASSWORD_DEFAULT), date('Y-m-d H:i:s', $expires), now()]);
         $first = strtok($u['name'], ' ');
-        $body = "Hi $first,\r\n\r\nYour Recruitment Desk code is:\r\n\r\n    " . substr($code, 0, 4) . ' ' . substr($code, 4) . "\r\n\r\n"
+        $body = "Hi $first,\r\n\r\nYour Ground Control code is:\r\n\r\n    " . substr($code, 0, 4) . ' ' . substr($code, 4) . "\r\n\r\n"
             . 'It works for ' . RESET_MINUTES . ' minutes (until ' . date('H:i', $expires) . ") and only once.\r\n\r\n"
-            . "If you did not ask for this, ignore this email. Your password stays the same.\r\n\r\n— Recruitment Desk";
+            . "If you did not ask for this, ignore this email. Your password stays the same.\r\n\r\n— Ground Control";
         try {
-            smtp_send($mail, $u['email'], 'Your Recruitment Desk password code', $body);
+            smtp_send($mail, $u['email'], 'Your Ground Control password code', $body);
             $_SESSION['uid'] = (int)$u['id']; audit(null, 'password', 'Password reset code emailed'); unset($_SESSION['uid']);
         } catch (Throwable $e) {
             error_log('[recruit] reset email: ' . $e->getMessage());
@@ -335,7 +335,7 @@ function fetch_shared_sheet(string $url): array
     for ($hop = 0; $hop < 6; $hop++) {
         $h = strtolower((string)parse_url($url, PHP_URL_HOST));
         if (!preg_match($allowed, $h)) fail('That link redirected somewhere unexpected');
-        $ctx = stream_context_create(['http' => ['follow_location' => 0, 'timeout' => 25, 'ignore_errors' => true, 'header' => "User-Agent: RecruitmentDesk/1.0\r\n"]]);
+        $ctx = stream_context_create(['http' => ['follow_location' => 0, 'timeout' => 25, 'ignore_errors' => true, 'header' => "User-Agent: GroundControl/1.0\r\n"]]);
         $fp = @fopen($url, 'rb', false, $ctx);
         if (!$fp) fail('Could not reach that link. Check it is shared as “Anyone with the link can view”.');
         $headers = stream_get_meta_data($fp)['wrapper_data'] ?? [];
@@ -927,7 +927,7 @@ switch ($route) {
             'inbox_folder' => str($b['inbox_folder'] ?? 'INBOX', 120) ?: 'INBOX',
             'inbox_match' => ($b['inbox_match'] ?? '') === 'all' ? 'all' : 'keywords',
             'inbox_after' => one_of($b['inbox_after'] ?? 'bin', ['bin', 'label', 'keep']) ?: 'bin',
-            'inbox_label' => str($b['inbox_label'] ?? 'Recruitment Desk CVs', 80) ?: 'Recruitment Desk CVs',
+            'inbox_label' => str($b['inbox_label'] ?? 'Ground Control CVs', 80) ?: 'Ground Control CVs',
             'inbox_store' => (string)(int)($b['inbox_store'] ?? 0),
             'inbox_days' => (string)max(1, min(365, (int)($b['inbox_days'] ?? 30))),
             'inbox_ack' => !empty($b['inbox_ack']) ? '1' : '0',
@@ -1442,7 +1442,7 @@ switch ($route) {
 
     case 'push_test':
         require_once __DIR__ . '/lib/push.php';
-        json(['sent' => push_notify('Recruitment Desk', 'Notifications are working on this device ✓', '#/overview', $user['id'])]);
+        json(['sent' => push_notify('Ground Control', 'Notifications are working on this device ✓', '#/overview', $user['id'])]);
 
     // ------------------------------------------------------- PIN devices
     case 'pin_setup':
@@ -1589,7 +1589,7 @@ switch ($route) {
                 break;
             case 'push_test':
                 require_once __DIR__ . '/lib/push.php';
-                $sent = push_notify('Recruitment Desk', 'Test alert from IT support', '#/system', $user['id']);
+                $sent = push_notify('Ground Control', 'Test alert from IT support', '#/system', $user['id']);
                 $msg = $sent ? "Test alert sent to $sent device(s)." : 'No device of yours has alerts switched on (Settings → Phone alerts).';
                 break;
             default:

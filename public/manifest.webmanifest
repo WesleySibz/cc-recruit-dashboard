@@ -1,6 +1,6 @@
 {
-  "name": "Recruitment Desk",
-  "short_name": "Recruitment",
+  "name": "Ground Control",
+  "short_name": "Ground Control",
   "description": "Private recruitment and staff review dashboard",
   "id": "./",
   "start_url": "./#/overview",

@@ -31,7 +31,7 @@ export default function Compliance() {
       <div className="grid grid-3" style={{ marginBottom: 16 }}>
         <div className="card card-pad"><div className="stat-label">Open issues</div><div className="stat-value">{rows.length}</div><div className="stat-note">{rows.filter((r) => r.level === 'critical').length} critical</div></div>
         <div className="card card-pad"><div className="stat-label">Consent recorded</div><div className="stat-value">{live ? Math.round((consented / live) * 100) : 100}%</div><div className="stat-note">{consented} of {live} candidates</div></div>
-        <div className="card card-pad"><div className="stat-label">Retention period</div><div className="stat-value">{d.retention} mo</div><div className="stat-note"><a href="#/settings">Change in settings</a></div></div>
+        <div className="card card-pad"><div className="stat-label">Retention period</div><div className="stat-value">{d.retention} mo</div><div className="stat-note">{d.can('settings.business') ? <a href="#/settings#retention">Change in settings</a> : 'Set by the owner'}</div></div>
       </div>
 
       <div className="card" style={{ marginBottom: 16 }}>

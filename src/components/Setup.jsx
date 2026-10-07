@@ -23,7 +23,7 @@ export function GmailWizard({ onClose }) {
     try {
       await api.post('inbox_settings_save', {
         inbox_enabled: 1, inbox_host: 'imap.gmail.com', inbox_port: 993, inbox_secure: 'ssl', inbox_user: email.trim(), inbox_pass: clean,
-        inbox_folder: 'INBOX', inbox_match: 'keywords', inbox_after: 'bin', inbox_label: 'Recruitment Desk CVs', inbox_days: 30,
+        inbox_folder: 'INBOX', inbox_match: 'keywords', inbox_after: 'bin', inbox_label: 'Ground Control CVs', inbox_days: 30,
         smtp_host: 'smtp.gmail.com', smtp_port: 465, confirm_password: pw,
       })
       const t = await api.get('inbox_test')
@@ -59,7 +59,7 @@ export function GmailWizard({ onClose }) {
           <a className="btn primary big" href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener"><Icon name="mail" />Open Google (new tab)</a>
           <ol className="big-steps">
             <li>Sign in to Google if it asks.</li>
-            <li>Under <b>App name</b>, type <b>Recruitment Desk</b> and press <b>Create</b>.</li>
+            <li>Under <b>App name</b>, type <b>Ground Control</b> and press <b>Create</b>.</li>
             <li>Google shows 16 letters in a yellow box. Copy them, then come back to this tab.</li>
           </ol>
           <p className="small muted" style={{ margin: 0 }}>If Google says the page isn’t available, first turn on <b>2-Step Verification</b> (Google Account → Security), then try again.</p>
@@ -70,7 +70,7 @@ export function GmailWizard({ onClose }) {
           <h3>Paste the 16 letters</h3>
           <input className="big-input mono" value={app} onChange={(e) => setApp(e.target.value)} placeholder="abcd efgh ijkl mnop" autoFocus autoComplete="off" />
           <span className="small" style={{ color: clean.length === 16 ? 'var(--good)' : 'var(--fg-2)' }}>{clean.length}/16 letters{clean.length === 16 ? ' ✓' : ''}</span>
-          <label className="field">Your Recruitment Desk password (to confirm it’s you)
+          <label className="field">Your Ground Control password (to confirm it’s you)
             <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" /></label>
           {err && <div className="alert critical"><Icon name="alert" /><span className="grow">{err}</span></div>}
         </div>
@@ -80,7 +80,7 @@ export function GmailWizard({ onClose }) {
           <div className="big-tick">✓</div>
           <h3>Gmail is connected</h3>
           <p style={{ margin: 0 }}>{result ? `${result.imported} new CV${result.imported === 1 ? '' : 's'} found just now.` : ''} From now on new CVs come in by themselves every 15 minutes.</p>
-          <p className="small muted" style={{ margin: 0 }}>Imported emails move to Gmail’s Bin, where they stay for 30 days. To disconnect, delete “Recruitment Desk” on the same Google page.</p>
+          <p className="small muted" style={{ margin: 0 }}>Imported emails move to Gmail’s Bin, where they stay for 30 days. To disconnect, delete “Ground Control” on the same Google page.</p>
         </div>
       )}
     </Modal>

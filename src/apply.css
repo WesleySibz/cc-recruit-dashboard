@@ -1,7 +1,7 @@
 :root { --bg: #f6f7f9; --card: #fff; --fg: #2b2b2b; --fg-2: #555; --border: #dedad3; --maroon: #8b2232; --gold: #eaaa00; --strip: #454545; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0c; --card: #151516; --fg: #f2f2f2; --fg-2: #a3a3a3; --border: #2c2c2e; --maroon: #d0566a; color-scheme: dark; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 'Geist', system-ui, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 'Geist Variable', 'Geist', system-ui, sans-serif; }
 .top .strip { background: var(--strip); color: #fff; font-size: .8rem; padding: 6px 16px; }
 .top .band { background: var(--gold); color: #2f2000; display: flex; align-items: center; gap: 12px; padding: 14px 16px; font-size: 1.15rem; }
 .mark { background: #fff; color: #8b2232; font-weight: 800; font-style: italic; border-radius: 8px; width: 40px; height: 40px; display: grid; place-items: center; }

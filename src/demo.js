@@ -137,7 +137,7 @@ function seed() {
     employees: [], reviews: [], inboxItems: [], archivedCount: 0, archivedBytes: 0,
     inbox: {
       inbox_enabled: '1', inbox_host: 'imap.gmail.com', inbox_port: '993', inbox_secure: 'ssl', inbox_user: 'owner.demo@gmail.com', has_password: true,
-      inbox_folder: 'INBOX', inbox_match: 'keywords', inbox_after: 'bin', inbox_label: 'Recruitment Desk CVs', inbox_store: '', inbox_days: '30', inbox_ack: '0',
+      inbox_folder: 'INBOX', inbox_match: 'keywords', inbox_after: 'bin', inbox_label: 'Ground Control CVs', inbox_store: '', inbox_days: '30', inbox_ack: '0',
       smtp_host: 'smtp.gmail.com', smtp_port: '465', inbox_last_run: daysAgo(0.01), inbox_last_result: { checked: 6, imported: 4, updated: 0, skipped: 2, errors: [] },
     },
     seq: { candidate: 200, vacancy: 100, check: 1000, activity: 1000, document: 1, store: 10, user: 10, employee: 1, review: 1 },
@@ -653,7 +653,7 @@ export async function demo(route, { params, body }) {
       log(null, 'inbox', 'Mailbox settings updated'); save(); return wait({ settings: { ...db.inbox } })
     }
     case 'inbox_test':
-      return wait(db.inbox.has_password ? { ok: true, gmail: true, folders: ['INBOX', '[Gmail]/Bin', '[Gmail]/Sent Mail', 'Recruitment Desk CVs'], trash: '[Gmail]/Bin' } : { ok: false, error: 'Add the app password first' })
+      return wait(db.inbox.has_password ? { ok: true, gmail: true, folders: ['INBOX', '[Gmail]/Bin', '[Gmail]/Sent Mail', 'Ground Control CVs'], trash: '[Gmail]/Bin' } : { ok: false, error: 'Add the app password first' })
     case 'inbox_run': {
       // Demo: one new sample application arrives each time.
       const n = db.inboxItems.length

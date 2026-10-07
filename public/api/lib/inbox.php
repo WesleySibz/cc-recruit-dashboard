@@ -12,7 +12,7 @@ require_once __DIR__ . '/apply.php'; // job-board sender recognition
 const INBOX_DEFAULTS = [
     'inbox_enabled' => '0', 'inbox_host' => 'imap.gmail.com', 'inbox_port' => '993', 'inbox_secure' => 'ssl',
     'inbox_user' => '', 'inbox_pass' => '', 'inbox_folder' => 'INBOX', 'inbox_match' => 'keywords',
-    'inbox_after' => 'bin', 'inbox_label' => 'Recruitment Desk CVs', 'inbox_store' => '', 'inbox_days' => '30',
+    'inbox_after' => 'bin', 'inbox_label' => 'Ground Control CVs', 'inbox_store' => '', 'inbox_days' => '30',
     'inbox_ack' => '0', 'smtp_host' => 'smtp.gmail.com', 'smtp_port' => '465',
     'inbox_last_run' => '', 'inbox_last_result' => '',
 ];

@@ -65,7 +65,7 @@ $v = fn(string $k, string $default = '') => htmlspecialchars((string)($_POST[$k]
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Recruitment Desk setup</title>
+<title>Ground Control setup</title>
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --fg:#2b2b2b; --muted:#555; --border:#dedad3; --primary:#8b2232; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0b0b0c; --card:#151516; --fg:#f2f2f2; --muted:#a3a3a3; --border:#2c2c2e; --primary:#d0566a; } }
@@ -91,7 +91,7 @@ $v = fn(string $k, string $default = '') => htmlspecialchars((string)($_POST[$k]
   <p>Logins already exist, so setup is locked. Delete <code>api/install.php</code> from the server.</p>
   <a class="btn" href="../">Open the dashboard</a>
 <?php else: ?>
-  <h1>Recruitment Desk setup</h1>
+  <h1>Ground Control setup</h1>
   <p>Create the first two logins. This page only works once.</p>
   <?php if ($msg): ?><div class="err"><?= $msg ?></div><?php endif; ?>
   <?php if (!str_starts_with($msg, 'Database')): ?>

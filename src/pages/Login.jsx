@@ -25,7 +25,7 @@ export default function Login({ onLogin }) {
       <div className="card card-pad login">
         <div className="brand">
           <div className="brand-mark">CC</div>
-          <div><div className="brand-name">Recruitment Desk</div><div className="brand-sub">Private store recruitment</div></div>
+          <div><div className="brand-name">Ground Control</div><div className="brand-sub">Private store recruitment</div></div>
         </div>
         {forgot ? <ForgotPassword startEmail={email} onDone={(msg) => { setForgot(false); setPassword(''); setNotice(msg) }} onCancel={() => setForgot(false)} />
           : usePin ? <PinPad onLogin={onLogin} onUsePassword={() => setUsePin(false)} /> : (

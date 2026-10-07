@@ -17,12 +17,12 @@ $ids = store_ids($u) ?? [];
 
 $esc = fn(string $s) => str_replace(["\\", ';', ',', "\r\n", "\n"], ['\\\\', '\;', '\,', '\n', '\n'], $s);
 $fold = fn(string $line) => rtrim(chunk_split($line, 73, "\r\n "), "\r\n ");
-$out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Recruitment Desk//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-    "X-WR-CALNAME:Recruitment Desk", "X-WR-TIMEZONE:Africa/Johannesburg", "REFRESH-INTERVAL;VALUE=DURATION:PT1H"];
+$out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ground Control//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "X-WR-CALNAME:Ground Control", "X-WR-TIMEZONE:Africa/Johannesburg", "REFRESH-INTERVAL;VALUE=DURATION:PT1H"];
 $stamp = gmdate('Ymd\THis\Z');
 $add = function (string $uid, string $title, string $start, ?string $end, bool $allDay, string $desc = '', string $loc = '') use (&$out, $esc, $fold, $stamp) {
     $out[] = 'BEGIN:VEVENT';
-    $out[] = "UID:$uid@recruitment-desk";
+    $out[] = "UID:$uid@ground-control";
     $out[] = "DTSTAMP:$stamp";
     if ($allDay) {
         $out[] = 'DTSTART;VALUE=DATE:' . date('Ymd', strtotime($start));
@@ -48,10 +48,10 @@ for ($i = -1; $i <= 12; $i++) {
     $period = date('Y-m', strtotime("first day of $i month"));
     if ($owner) {
         $pd = pay_date($period, $rule)->format('Y-m-d');
-        $add("pay$period", 'Pay day', $pd, null, true, 'Open Recruitment Desk → Pay day');
+        $add("pay$period", 'Pay day', $pd, null, true, 'Open Ground Control → Pay day');
     }
     $last = date('Y-m-t', strtotime("$period-01"));
-    if ($owner) $add("rep$period", 'Monthly report created', $last, null, true, 'Recruitment Desk creates the ' . period_label($period) . ' report today.');
+    if ($owner) $add("rep$period", 'Monthly report created', $last, null, true, 'Ground Control creates the ' . period_label($period) . ' report today.');
 }
 foreach ([(int)date('Y'), (int)date('Y') + 1] as $y) foreach (sa_public_holidays($y) as $d => $name) $add("hol$d", "Public holiday: $name", $d, null, true);
 

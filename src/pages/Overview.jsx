@@ -36,7 +36,7 @@ export default function Overview() {
   return (
     <>
       {storageHigh && (
-        <a href="#/settings" className="alert warning" style={{ marginBottom: 16, color: 'inherit', textDecoration: 'none' }}>
+        <a href="#/settings#storage" className="alert warning" style={{ marginBottom: 16, color: 'inherit', textDecoration: 'none' }}>
           <Icon name="alert" /><span className="grow"><b>Storage is at {d.storage.percent}%</b>, past the {d.storage.threshold}% archive point.
             Open Settings → Storage on the laptop app to move older CVs onto the laptop.</span></a>
       )}

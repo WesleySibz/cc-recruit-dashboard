@@ -205,7 +205,8 @@ export const useToast = () => useContext(ToastCtx)
 
 /** Hash routing (#/candidates/12) so the static build needs no server rewrite rules. */
 export function useRoute() {
-  const read = () => (window.location.hash.replace(/^#\/?/, '') || 'overview').split('?')[0].split('/')
+  // '#/settings#retention' → ['settings']; the part after the second # names a card to scroll to.
+  const read = () => (window.location.hash.replace(/^#\/?/, '') || 'overview').split(/[?#]/)[0].split('/')
   const [parts, setParts] = useState(read)
   useEffect(() => {
     const f = () => { setParts(read()); window.scrollTo(0, 0) }

@@ -145,7 +145,7 @@ function Dashboard({ user, onLogout }) {
         <div className="brandbar">
           <a href="#/overview" className="brand" style={{ textDecoration: 'none' }}>
             <div className="brand-mark">CC</div>
-            <div><div className="brand-name">Recruitment Desk</div><div className="brand-sub">{storeList}</div></div>
+            <div><div className="brand-name">Ground Control</div><div className="brand-sub">{storeList}</div></div>
           </a>
           {can('candidates.view') ? <form className="brand-search" role="search" onSubmit={(e) => {
             e.preventDefault()
@@ -172,14 +172,14 @@ function Dashboard({ user, onLogout }) {
       )}
       <div className="mobile-bar">
         <button className="btn ghost sm" onClick={() => setMenu(true)} aria-label="Open menu"><Icon name="menu" /></button>
-        <b>Recruitment Desk</b>
+        <b>Ground Control</b>
         <span style={{ marginLeft: 'auto' }}><Bell /></span>
       </div>
       <div className="shell">
         <aside className={`sidebar ${menu ? 'open' : ''}`}>
           <div className="brand side-brand">
             <div className="brand-mark">CC</div>
-            <div><div className="brand-name">Recruitment Desk</div><div className="brand-sub">{storeList}</div></div>
+            <div><div className="brand-name">Ground Control</div><div className="brand-sub">{storeList}</div></div>
           </div>
           <label className="field side-store" style={{ padding: '0 8px 12px' }}>
             <span className="hint">Showing</span>

@@ -16,9 +16,20 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export default function Settings() {
   const d = useData()
   const [gmail, setGmail] = useState(false)
-  useEffect(() => { // jump to #payday / #storage / #inbox sections from links
+  useEffect(() => { // jump to #payday / #storage / #retention cards from links (also when already on Settings)
+    const jump = () => {
     const id = window.location.hash.split('#')[2]
-    if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 300)
+    if (id) setTimeout(() => {
+      const el = document.getElementById(id)
+      if (!el) return
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      el.classList.add('flash') // briefly highlight the card the link pointed to
+      setTimeout(() => el.classList.remove('flash'), 2400)
+    }, 300)
+    }
+    jump()
+    window.addEventListener('hashchange', jump)
+    return () => window.removeEventListener('hashchange', jump)
   }, [])
   return (
     <>
@@ -297,7 +308,7 @@ function Retention() {
   const [cycle, setCycle] = useState(d.settings.review_cycle_months || 6)
   const save = async () => { await api.post('settings_save', { retention_months: months, review_cycle_months: cycle }); await d.reload(); toast('Saved') }
   return (
-    <div className="card">
+    <div className="card" id="retention">
       <div className="card-head"><h2>Retention &amp; review cycle</h2></div>
       <div className="card-body stack" style={{ gap: 12 }}>
         <p className="small muted" style={{ margin: 0 }}>How long to keep unsuccessful candidates before they are flagged for deletion. 6–12 months is common practice. Don’t keep them longer than you have a real reason to.</p>

@@ -49,7 +49,7 @@ export default function InboxSettings() {
           <summary><b>One-time Gmail setup (about 5 minutes, free)</b></summary>
           <ol className="small">
             <li>On her Google account, turn on <b>2-Step Verification</b> (myaccount.google.com → Security).</li>
-            <li>Open <b>myaccount.google.com/apppasswords</b>, type the name “Recruitment Desk” and click <b>Create</b>.</li>
+            <li>Open <b>myaccount.google.com/apppasswords</b>, type the name “Ground Control” and click <b>Create</b>.</li>
             <li>Copy the 16-letter password into <b>App password</b> below. Her normal Gmail password is never used or stored.</li>
             <li>Click <b>Save</b>, then <b>Test connection</b>.</li>
             <li>To stop access at any time, delete that app password in Google. Nothing else changes.</li>

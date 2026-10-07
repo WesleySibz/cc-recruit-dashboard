@@ -29,7 +29,7 @@ function notify(string $key, string $kind, string $title, string $body, string $
     $mail = inbox_settings();
     if ($t['notify_email'] === '1' && $mail['inbox_user'] !== '' && $mail['inbox_pass'] !== '') {
         try {
-            smtp_send($mail, $mail['inbox_user'], "Recruitment Desk: $title", "$body\r\n\r\n— Recruitment Desk", $attachments);
+            smtp_send($mail, $mail['inbox_user'], "Ground Control: $title", "$body\r\n\r\n— Ground Control", $attachments);
         } catch (Throwable $e) {
             error_log('[recruit] notify email: ' . $e->getMessage());
         }

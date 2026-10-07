@@ -1,3 +1,6 @@
+// Fonts are bundled with the app (no Google Fonts request: faster, and visitors aren't sent to a third party).
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'

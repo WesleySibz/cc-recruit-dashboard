@@ -1,3 +1,4 @@
+import '@fontsource-variable/geist'
 // Public Apply page: lists open jobs and sends applications (with CV) straight into the dashboard.
 // Link from any ad: apply.html?job=12&src=indeed — "src" records which board or channel it came from.
 import { StrictMode, useEffect, useState } from 'react'

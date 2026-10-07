@@ -53,7 +53,7 @@ html, body { margin: 0; }
 html { background: var(--bg); }
 body {
   background: var(--bg); color: var(--fg);
-  font: 15px/1.5 'Geist', system-ui, sans-serif;
+  font: 15px/1.5 'Geist Variable', 'Geist', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--primary); text-decoration: none; }
@@ -62,7 +62,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.015em; line-height: 1.25; }
 h1 { font-size: 1.6rem; font-weight: 650; }
 h2 { font-size: 1.1rem; font-weight: 600; }
 h3 { font-size: .95rem; font-weight: 600; }
-.mono { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .85em; }
+.mono { font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace; font-size: .85em; }
 .muted { color: var(--fg-2); }
 .small { font-size: .85rem; }
 .nowrap { white-space: nowrap; }
@@ -745,3 +745,6 @@ td .badge, .name-cell .badge, .alert .badge, .pay-sum .badge, .gs-item .badge { 
 .board { border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: grid; gap: 6px; align-content: start; }
 .board-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* A card that a link jumped to (e.g. Compliance → retention) glows briefly so it is easy to spot. */
+.card.flash { box-shadow: 0 0 0 3px var(--primary); transition: box-shadow .3s; }

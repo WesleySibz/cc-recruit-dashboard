@@ -72,7 +72,7 @@ export default function StorageCard() {
         const blob = await fetchFile(f)
         if ((await sha256(blob)) !== f.sha256) throw new Error('fingerprint mismatch on download')
         const [store, person, name] = pathFor(f)
-        let dir = await folder.getDirectoryHandle('Recruitment Desk archive', { create: true })
+        let dir = await folder.getDirectoryHandle('Ground Control archive', { create: true })
         dir = await (await dir.getDirectoryHandle(store, { create: true })).getDirectoryHandle(person, { create: true })
         const fh = await dir.getFileHandle(name, { create: true })
         const w = await fh.createWritable(); await w.write(blob); await w.close()
@@ -82,7 +82,7 @@ export default function StorageCard() {
       } catch (e) { setErr(`Stopped at ${f.original_name}: ${e.message}. Nothing was deleted for files that were not verified.`); break }
     }
     if (verified.length) {
-      const root = await folder.getDirectoryHandle('Recruitment Desk archive', { create: true })
+      const root = await folder.getDirectoryHandle('Ground Control archive', { create: true })
       const ih = await root.getFileHandle(`archive-index-${new Date().toISOString().slice(0, 10)}.csv`, { create: true })
       const w = await ih.createWritable(); await w.write('﻿' + index.join('\r\n')); await w.close()
       const r = await api.post('archive_confirm', { items: verified })
@@ -106,7 +106,7 @@ export default function StorageCard() {
     }
     const zip = makeZip(entries)
     const a = document.createElement('a')
-    a.href = URL.createObjectURL(zip); a.download = `recruitment-desk-archive-${new Date().toISOString().slice(0, 10)}.zip`; a.click()
+    a.href = URL.createObjectURL(zip); a.download = `ground-control-archive-${new Date().toISOString().slice(0, 10)}.zip`; a.click()
     setProgress(null)
     setZipPending({ verified, size: zip.size })
   }
