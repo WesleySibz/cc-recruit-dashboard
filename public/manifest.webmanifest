@@ -1,0 +1,21 @@
+{
+  "name": "Recruitment Desk",
+  "short_name": "Recruitment",
+  "description": "Private recruitment and staff review dashboard",
+  "id": "./",
+  "start_url": "./#/overview",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f7f9",
+  "theme_color": "#eaaa00",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Candidates", "url": "./#/candidates", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Employees", "url": "./#/employees", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

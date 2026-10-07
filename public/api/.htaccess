@@ -1,0 +1,11 @@
+Options -Indexes
+# Only the entry points can be requested (API, one-time installer, private calendar feed); everything else in /api is refused.
+<FilesMatch "^(?!(index|install|ics)\.php$).+$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

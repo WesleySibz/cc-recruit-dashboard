@@ -1,0 +1,2 @@
+# cron.php is compared byte-for-byte with its template (System → re-check): keep LF endings
+public/api/cron.php text eol=lf

@@ -1,0 +1,11 @@
+node_modules
+dist
+public/api/config.php
+public/api/storage/*
+!public/api/storage/.htaccess
+!public/api/storage/index.html
+*.zip
+*.sqlite
+.env*
+*.log
+.DS_Store
