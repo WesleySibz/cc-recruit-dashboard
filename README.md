@@ -217,6 +217,19 @@ php -S localhost:8080 -t public                          # then open http://loca
 npm run dev                                              # /api is proxied to :8080
 ```
 
+## Windows app (runs on the PC, no hosting)
+
+Download **GroundControl.exe** from the [desktop release](https://github.com/WesleySibz/cc-recruit-dashboard/releases/tag/desktop) and double-click it. It carries its own PHP and database, starts the dashboard on that PC at `http://127.0.0.1:47821` and opens it in the browser. Nothing to install first.
+
+- **First start** opens the setup page: create the store owner's login there (the IT support login is added automatically). The setup page removes itself afterwards.
+- **Keep the black window open** (minimise it) while you use the dashboard. Closing it stops Ground Control.
+- **Your data** lives in `%LOCALAPPDATA%\GroundControl\data` (database, CVs, logs). A copy of the database is saved every day in `data\backups` (last 14 days). To move to another PC, copy that `data` folder across.
+- **Scheduled jobs** (CV inbox, reminders) run every 15 minutes while the app is open; no cron job needed.
+- **Limits:** the dashboard and the Apply page are only reachable on that PC. Phones and other computers need the Hostinger version below.
+- **Updating:** download the new .exe and run it; your data is kept.
+
+Built and tested on Windows by `.github/workflows/desktop.yml` on every push to `main`. To build it yourself: `PHP_DIR=<unzipped Windows PHP 8.3 NTS x64, plus vcruntime140.dll and cacert.pem> node desktop/build.mjs` (needs Node and Go).
+
 ## Deploy to Hostinger Premium
 
 1. **Subdomain:** In hPanel go to **Domains → Subdomains** and create e.g. `recruit.yourdomain.co.za`. Then go to **Security → SSL** and make sure SSL is active. HTTPS is required: it protects CVs in transit, and the login cookie is marked secure.

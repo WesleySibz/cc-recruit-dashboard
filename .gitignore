@@ -9,3 +9,5 @@ public/api/storage/*
 .env*
 *.log
 .DS_Store
+dist-desktop
+desktop/.stage

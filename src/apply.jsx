@@ -27,7 +27,7 @@ function Apply() {
   useEffect(() => {
     fetch(`${API}?r=public_jobs`).then((r) => { if (!r.ok) throw new Error(); return r.json() }).then(setData).catch(() => {
       // Local preview without the PHP server: show sample jobs so the page can be tried out.
-      if (/^(localhost|127\.)/.test(location.hostname)) setData(DEMO)
+      if (!import.meta.env.VITE_DESKTOP && /^(localhost|127\.)/.test(location.hostname)) setData(DEMO)
       else setErr('Could not load the jobs. Please try again later.')
     })
   }, [])

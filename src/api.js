@@ -10,8 +10,9 @@ export class ApiError extends Error {
 }
 
 // Sample data only on this computer (npm run dev / preview). On the real domain a missing
-// server is an error, never fake records.
-const LOCAL = ['localhost', '127.0.0.1', ''].includes(window.location.hostname)
+// server is an error, never fake records. The desktop app (VITE_DESKTOP) runs on 127.0.0.1
+// with real data, so it never falls back to sample data either.
+const LOCAL = !import.meta.env.VITE_DESKTOP && ['localhost', '127.0.0.1', ''].includes(window.location.hostname)
 
 async function detect() {
   if (mode) return mode
