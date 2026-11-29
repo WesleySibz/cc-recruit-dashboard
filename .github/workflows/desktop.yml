@@ -1,0 +1,74 @@
+name: Windows desktop app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Download PHP 8.3 (Windows, NTS x64)
+        shell: pwsh
+        run: |
+          $rel = Invoke-RestMethod https://windows.php.net/downloads/releases/releases.json
+          $v = $rel.'8.3'.version
+          $zip = "php-$v-nts-Win32-vs16-x64.zip"
+          try { Invoke-WebRequest "https://windows.php.net/downloads/releases/$zip" -OutFile php.zip }
+          catch { Invoke-WebRequest "https://windows.php.net/downloads/releases/archives/$zip" -OutFile php.zip }
+          Expand-Archive php.zip -DestinationPath php
+          Copy-Item C:\Windows\System32\vcruntime140.dll php\
+          if (Test-Path C:\Windows\System32\vcruntime140_1.dll) { Copy-Item C:\Windows\System32\vcruntime140_1.dll php\ }
+          Invoke-WebRequest https://curl.se/ca/cacert.pem -OutFile php\cacert.pem
+          "PHP_DIR=$PWD\php" >> $env:GITHUB_ENV
+          Write-Host "Using PHP $v"
+
+      - run: npm ci
+
+      - name: Build GroundControl.exe
+        run: node desktop/build.mjs
+
+      - name: Smoke test (server starts, setup page answers)
+        shell: pwsh
+        run: |
+          $env:GROUND_CONTROL_HOME = "$env:RUNNER_TEMP\gc"
+          $p = Start-Process dist-desktop\GroundControl.exe -ArgumentList '--no-browser' -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 60; $i++) {
+            try { if ((Invoke-WebRequest http://127.0.0.1:47821/api/index.php?r=health -UseBasicParsing).Content -match '"ok":true') { $ok = $true; break } } catch {}
+            Start-Sleep 1
+          }
+          if (-not $ok) { Get-Content "$env:GROUND_CONTROL_HOME\data\logs\*" -ErrorAction SilentlyContinue; throw 'Server did not start' }
+          (Invoke-WebRequest http://127.0.0.1:47821/api/install.php -UseBasicParsing).StatusCode
+          Stop-Process -Id $p.Id -Force
+          Get-Process php -ErrorAction SilentlyContinue | Stop-Process -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GroundControl
+          path: dist-desktop/GroundControl.exe
+
+      - name: Publish to the "desktop" release
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release view desktop 2>$null
+          if ($LASTEXITCODE -ne 0) { gh release create desktop --title "Ground Control for Windows" --notes "Download GroundControl.exe and double-click it." }
+          gh release upload desktop dist-desktop/GroundControl.exe --clobber
